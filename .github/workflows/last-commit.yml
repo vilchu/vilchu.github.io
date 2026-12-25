@@ -1,0 +1,89 @@
+name: Update Last Commit Badge
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: last-commit-badge
+  cancel-in-progress: true
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate date badge
+        run: |
+          export COMMIT_DATE=$(git log -1 --format=%cI)
+
+          python3 <<'PY'
+          import os
+          import json
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          date = datetime.fromisoformat(
+              os.environ["COMMIT_DATE"]
+          ).astimezone(ZoneInfo("Europe/Helsinki"))
+
+          day = date.day
+
+          if 11 <= day <= 13:
+              suffix = "th"
+          else:
+              suffix = {
+                  1: "st",
+                  2: "nd",
+                  3: "rd"
+              }.get(day % 10, "th")
+
+          formatted_date = f"{day}{suffix} {date:%b %Y}"
+
+          badge = {
+              "schemaVersion": 1,
+              "label": "Last commit",
+              "message": formatted_date,
+              "color": "f5a9c5",
+              "labelColor": "555555",
+              "style": "for-the-badge",
+              "namedLogo": "github",
+              "logoColor": "white"
+          }
+
+          with open("/tmp/last-commit.json", "w") as file:
+              json.dump(badge, file, indent=2)
+
+          print(formatted_date)
+          PY
+
+      - name: Publish badge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin last-commit-badge; then
+            git fetch origin last-commit-badge
+            git switch -C last-commit-badge FETCH_HEAD
+          else
+            git switch --orphan last-commit-badge
+          fi
+
+          cp /tmp/last-commit.json last-commit.json
+
+          git add last-commit.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update last commit badge"
+            git push origin HEAD:refs/heads/last-commit-badge
+          fi
