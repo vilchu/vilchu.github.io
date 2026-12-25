@@ -1,10 +1,4 @@
-<p align="center">
-  <a href="https://github.com/vilchu/vilchu.github.io/commits/main">
-    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvilchu%2Fvilchu.github.io%2Flast-commit-badge%2Flast-commit.json" alt="Last commit">
-  </a>
-</p>
-
-<h1 align="center">♡ Vilchu's little corner ♡</h1>
+<h1 align="center"> vilchu's github page </h1>
 
 <p align="center">
   <img src="assets/pfps/vilchupfp.png" width="130">
@@ -13,7 +7,7 @@
 <p align="center">
   Hellooo, I'm <b>Vilchu!</b> 🌸<br>
   An amateur snippeter with a slightly unhealthy obsession<br>
-  with making Discord look pretty.
+  with making Discord look neat.
 </p>
 
 <p align="center">
@@ -24,7 +18,11 @@
     <img src="https://img.shields.io/badge/About-Me-f5a9c5?style=for-the-badge&logo=heart&logoColor=white">
   </a>
 </p>
-
+<p align="center">
+  <a href="https://github.com/vilchu/vilchu.github.io/commits/main">
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvilchu%2Fvilchu.github.io%2Flast-commit-badge%2Flast-commit.json" alt="Last commit">
+  </a>
+</p>
 
 ---
 
