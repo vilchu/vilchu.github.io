@@ -24,6 +24,11 @@
       "name": "AHK script for everyday usage",
       "url": "https://raw.githubusercontent.com/vilchu/AHK/refs/heads/main/everydayhotstrings_V2.ahk"
     },
+        {
+      "name": "MusicThemeBlend",
+      "url": "https://vilchu.github.io/MusicThemeBlend/MusicThemeBlend.plugin.js",
+      "category": "Plugins"
+    },
     {
       "name": "Soon!",
       "url": "https://github.com/vilchu"
