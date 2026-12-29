@@ -22,14 +22,36 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Generate date badge
         run: |
-          export COMMIT_DATE=$(git log -1 --format=%cI)
+          COMMIT_SHA=$(git log -1 --format=%H -- ':(exclude,icase)README.md' ':(exclude,icase)**/README.md' ':(exclude).github/**' ':(exclude).gitignore' ':(exclude).gitattributes' ':(exclude)LICENSE*')
+          if [ -z "$COMMIT_SHA" ]; then
+            echo "No matching commit found" >&2
+            exit 1
+          fi
+          COMMIT_DATE=$(git show -s --format=%cI "$COMMIT_SHA")
+          export COMMIT_SHA COMMIT_DATE
 
           python3 <<'PY'
           import os
           import json
+          import re
+          from pathlib import Path
+
+          readme = Path("README.md")
+          source = readme.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r'(<a href="https://github\.com/vilchu/vilchu\.github\.io/commit/)'
+              r'(?:main|[0-9a-f]{40})(?=">\s*<img src="https://raw\.githubusercontent\.com/vilchu/vilchu\.github\.io/last-commit-badge/last-commit\.svg")',
+              lambda match: match[1] + os.environ["COMMIT_SHA"],
+              source,
+          )
+          if count != 1:
+              raise SystemExit("Expected one last commit badge in README.md")
+          if updated != source:
+              readme.write_text(updated, encoding="utf-8")
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
@@ -83,6 +105,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Link badge to the latest file change"
+            git push origin HEAD:refs/heads/main
+          fi
 
           if git ls-remote --exit-code --heads origin last-commit-badge; then
             git fetch origin last-commit-badge
