@@ -20,7 +20,7 @@ fetch("index.json")
     });
 
     // Optional: sort categories manually
-    const desiredOrder = ["Themes", "Scripts", "Tools", "Others"];
+    const desiredOrder = ["Themes", "Plugins", "Scripts", "Tools", "Others"];
     const sortedCategories = Object.keys(groupedSnippets).sort((a, b) => {
       const indexA = desiredOrder.indexOf(a);
       const indexB = desiredOrder.indexOf(b);
